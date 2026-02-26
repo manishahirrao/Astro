@@ -1,0 +1,491 @@
+/* ============================================
+   ANIMATIONS AND TRANSITIONS UTILITY
+   ============================================
+   
+   This file contains reusable animation utilities
+   for the AstroSage UI redesign.
+   
+   Requirements: 19.1-19.11
+   ============================================ */
+
+/* ============================================
+   KEYFRAME ANIMATIONS
+   ============================================ */
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fade In Up Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade In Down Animation */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide In Left Animation */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide In Right Animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale In Animation */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Scale Up Animation (for modals) */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide Down Animation (for dropdowns) */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Shake Animation (for form errors) */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-4px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Spin Animation (for loading spinners) */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse Animation (for loading indicators) */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Shimmer Animation (for skeleton screens) */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Fade In Animations */
+.animate-fade-in {
+  animation: fadeIn var(--duration-slower) var(--timing-ease);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--duration-slower) var(--timing-ease);
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown var(--duration-slower) var(--timing-ease);
+}
+
+/* Slide Animations */
+.animate-slide-in-left {
+  animation: slideInLeft var(--duration-slower) var(--timing-ease);
+}
+
+.animate-slide-in-right {
+  animation: slideInRight var(--duration-slower) var(--timing-ease);
+}
+
+.animate-slide-down {
+  animation: slideDown 250ms var(--timing-ease);
+}
+
+/* Scale Animations */
+.animate-scale-in {
+  animation: scaleIn var(--duration-slower) var(--timing-ease);
+}
+
+.animate-scale-up {
+  animation: scaleUp var(--duration-slow) var(--timing-ease);
+}
+
+/* Error Animation */
+.animate-shake {
+  animation: shake var(--duration-slower) var(--timing-ease);
+}
+
+/* Loading Animations */
+.animate-spin {
+  animation: spin var(--duration-slowest) linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 0%,
+    var(--color-gray-100) 50%,
+    var(--color-gray-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   TRANSITION UTILITIES
+   ============================================ */
+
+/* Hover Transitions - Requirements 19.1, 19.3 */
+.transition-colors {
+  transition: color var(--duration-normal) var(--timing-ease),
+              background-color var(--duration-normal) var(--timing-ease),
+              border-color var(--duration-normal) var(--timing-ease);
+}
+
+.transition-transform {
+  transition: transform var(--duration-normal) var(--timing-ease);
+}
+
+.transition-all {
+  transition: all var(--duration-normal) var(--timing-ease);
+}
+
+.transition-slow {
+  transition: all var(--duration-slow) var(--timing-ease);
+}
+
+/* Hover Effects */
+.hover-lift {
+  transition: all var(--duration-slow) var(--timing-ease);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.hover-scale {
+  transition: transform var(--duration-normal) var(--timing-ease);
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-color-primary {
+  transition: color var(--duration-normal) var(--timing-ease);
+}
+
+.hover-color-primary:hover {
+  color: var(--color-primary);
+}
+
+/* ============================================
+   SCROLL-TRIGGERED ANIMATIONS
+   ============================================
+   
+   Use with Intersection Observer API
+   Requirements: 19.2
+   ============================================ */
+
+/* Initial state for scroll-triggered elements */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-slower) var(--timing-ease),
+              transform var(--duration-slower) var(--timing-ease);
+}
+
+/* Active state when element is in viewport */
+.scroll-animate.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered animation delays for multiple elements */
+.scroll-animate-delay-1 {
+  transition-delay: 100ms;
+}
+
+.scroll-animate-delay-2 {
+  transition-delay: 200ms;
+}
+
+.scroll-animate-delay-3 {
+  transition-delay: 300ms;
+}
+
+.scroll-animate-delay-4 {
+  transition-delay: 400ms;
+}
+
+/* ============================================
+   MODAL AND DROPDOWN ANIMATIONS
+   ============================================
+   Requirements: 19.4, 19.5
+   ============================================ */
+
+/* Modal Backdrop */
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--timing-ease);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+}
+
+/* Modal Content */
+.modal-content {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity var(--duration-slow) var(--timing-ease),
+              transform var(--duration-slow) var(--timing-ease);
+}
+
+.modal-content.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 250ms var(--timing-ease),
+              transform 250ms var(--timing-ease);
+  pointer-events: none;
+}
+
+.dropdown-menu.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ============================================
+   LOADING STATES
+   ============================================
+   Requirements: 19.7
+   ============================================ */
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-gray-200);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-lg {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+}
+
+/* Skeleton Screen Components */
+.skeleton-text {
+  height: 1em;
+  margin-bottom: 0.5em;
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 0%,
+    var(--color-gray-100) 50%,
+    var(--color-gray-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-text:last-child {
+  margin-bottom: 0;
+  width: 80%;
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 0%,
+    var(--color-gray-100) 50%,
+    var(--color-gray-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-card {
+  padding: var(--spacing-5);
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-low);
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 0%,
+    var(--color-gray-100) 50%,
+    var(--color-gray-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+/* ============================================
+   PERFORMANCE OPTIMIZATIONS
+   ============================================
+   Requirements: 19.10, 19.11
+   ============================================ */
+
+/* Only animate transform and opacity for performance */
+.will-animate {
+  will-change: transform, opacity;
+}
+
+/* Remove will-change after animation completes */
+.animation-complete {
+  will-change: auto;
+}
+
+/* ============================================
+   REDUCED MOTION SUPPORT
+   ============================================
+   Requirements: 19.8
+   
+   Respects user's motion preferences
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Disable all animations */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  /* Keep essential loading indicators but reduce motion */
+  .spinner,
+  .animate-spin {
+    animation: none;
+    opacity: 0.7;
+  }
+  
+  /* Disable scroll animations */
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+  }
+  
+  /* Disable hover transforms */
+  .hover-lift:hover,
+  .hover-scale:hover {
+    transform: none;
+  }
+}
+
+/* ============================================
+   ANIMATION DURATION LIMITS
+   ============================================
+   Requirements: 19.9
+   
+   Ensures no animation exceeds 600ms
+   ============================================ */
+
+/* All animations use defined duration tokens */
+/* Maximum duration: var(--duration-slowest) = 600ms */

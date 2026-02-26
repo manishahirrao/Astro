@@ -1,0 +1,85 @@
+export const navigation = [
+    {
+        label: 'Home',
+        href: '/',
+        children: [
+            { label: 'Free Kundli', href: '/kundli' },
+            { label: 'Horoscope Matching', href: '/matching' },
+            { label: 'Today\'s Horoscope', href: '/horoscope' },
+            { label: 'Panchang', href: '/panchang' },
+            { label: 'Numerology', href: '/numerology' },
+        ],
+    },
+    {
+        label: 'Horoscope',
+        href: '/horoscope',
+        children: [
+            { label: 'Daily Horoscope', href: '/horoscope' },
+            { label: 'Weekly Horoscope', href: '/horoscope' },
+            { label: 'Monthly Horoscope', href: '/horoscope' },
+            { label: 'Yearly Horoscope', href: '/horoscope' },
+            { label: 'Love Horoscope', href: '#' },
+            { label: 'Chinese Horoscope', href: '#' },
+            { label: 'Celebrity Horoscope', href: '#' },
+        ],
+    },
+    {
+        label: 'Astrology',
+        href: '#',
+        children: [
+            { label: 'Vedic Astrology', href: '#' },
+            { label: 'KP Astrology', href: '#' },
+            { label: 'Lal Kitab', href: '#' },
+            { label: 'Muhurat', href: '#' },
+            { label: 'Learn Astrology', href: '#' },
+            { label: 'Planets', href: '#' },
+        ],
+    },
+    {
+        label: 'Compatibility',
+        href: '/matching',
+        children: [
+            { label: 'Horoscope Matching', href: '/matching' },
+            { label: 'Love Match', href: '#' },
+            { label: 'Moon Sign Compatibility', href: '#' },
+            { label: 'Name Compatibility', href: '#' },
+        ],
+    },
+    {
+        label: 'Calculators',
+        href: '#',
+        children: [
+            { label: 'Numerology Calculator', href: '/numerology' },
+            { label: 'Moon Sign', href: '#' },
+            { label: 'Sun Sign', href: '#' },
+            { label: 'Ascendant Calculator', href: '#' },
+            { label: 'Nakshatra Calculator', href: '#' },
+            { label: 'Love Calculator', href: '#' },
+        ],
+    },
+    {
+        label: 'Panchang',
+        href: '/panchang',
+        children: [
+            { label: 'Today Panchang', href: '/panchang' },
+            { label: 'Monthly Panchang', href: '#' },
+            { label: 'Indian Calendar', href: '#' },
+            { label: 'Rahu Kaal Today', href: '#' },
+            { label: 'Choghadiya', href: '#' },
+            { label: 'Sunrise & Sunset', href: '#' },
+        ],
+    },
+    {
+        label: 'Free Reports',
+        href: '#',
+        children: [
+            { label: 'Kaalsarp Dosha', href: '#' },
+            { label: 'Gemstones Report', href: '#' },
+            { label: 'Sade Sati Report', href: '#' },
+            { label: 'Mangal Dosha', href: '#' },
+            { label: 'Varshphal', href: '#' },
+            { label: 'Transit Today', href: '#' },
+            { label: 'Lal Kitab Report', href: '#' },
+        ],
+    },
+];

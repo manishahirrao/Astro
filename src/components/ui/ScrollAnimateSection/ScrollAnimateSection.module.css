@@ -1,0 +1,69 @@
+/* ScrollAnimateSection Styles */
+
+.scrollAnimate {
+  opacity: 0;
+  transition: opacity var(--duration-slower) var(--timing-ease),
+              transform var(--duration-slower) var(--timing-ease);
+}
+
+.scrollAnimate.visible {
+  opacity: 1;
+}
+
+/* Animation Variants */
+.fade-in-up {
+  transform: translateY(20px);
+}
+
+.fade-in-up.visible {
+  transform: translateY(0);
+}
+
+.fade-in-down {
+  transform: translateY(-20px);
+}
+
+.fade-in-down.visible {
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  transform: translateX(-20px);
+}
+
+.fade-in-left.visible {
+  transform: translateX(0);
+}
+
+.fade-in-right {
+  transform: translateX(20px);
+}
+
+.fade-in-right.visible {
+  transform: translateX(0);
+}
+
+.fade-in {
+  transform: none;
+}
+
+.fade-in.visible {
+  transform: none;
+}
+
+.scale-in {
+  transform: scale(0.95);
+}
+
+.scale-in.visible {
+  transform: scale(1);
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .scrollAnimate {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,514 @@
+/**
+ * Responsive Design System
+ * 
+ * This file contains responsive breakpoint utilities, media query patterns,
+ * and documentation for implementing responsive design across the application.
+ * 
+ * Breakpoints:
+ * - Mobile: < 480px (small mobile)
+ * - Large Mobile: 481px - 768px
+ * - Tablet: 769px - 1024px
+ * - Desktop: > 1024px
+ * - Large Desktop: > 1240px
+ */
+
+/* ============================================
+   BREAKPOINT CONSTANTS (CSS Custom Properties)
+   ============================================ */
+
+:root {
+  --breakpoint-sm: 480px;   /* Small mobile */
+  --breakpoint-md: 768px;   /* Tablet */
+  --breakpoint-lg: 1024px;  /* Desktop */
+  --breakpoint-xl: 1240px;  /* Large desktop */
+}
+
+/* ============================================
+   RESPONSIVE CONTAINER UTILITIES
+   ============================================ */
+
+.container {
+  width: 100%;
+  max-width: var(--breakpoint-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: var(--spacing-4);
+    padding-right: var(--spacing-4);
+  }
+}
+
+/* ============================================
+   RESPONSIVE GRID UTILITIES
+   ============================================ */
+
+/* 4-column grid (desktop) → 3 (tablet) → 2 (mobile) → 1 (small mobile) */
+.grid-responsive {
+  display: grid;
+  gap: var(--spacing-5);
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1199px) {
+  .grid-responsive {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .grid-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .grid-responsive {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3-column grid (desktop) → 2 (tablet) → 1 (mobile) */
+.grid-responsive-3 {
+  display: grid;
+  gap: var(--spacing-5);
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1023px) {
+  .grid-responsive-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .grid-responsive-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 2-column grid (desktop) → 1 (mobile) */
+.grid-responsive-2 {
+  display: grid;
+  gap: var(--spacing-5);
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 767px) {
+  .grid-responsive-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   RESPONSIVE FLEX UTILITIES
+   ============================================ */
+
+/* Flex row that wraps on mobile */
+.flex-responsive {
+  display: flex;
+  gap: var(--spacing-4);
+  flex-wrap: wrap;
+}
+
+/* Flex row that becomes column on mobile */
+.flex-responsive-column {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+@media (max-width: 767px) {
+  .flex-responsive-column {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   RESPONSIVE SPACING UTILITIES
+   ============================================ */
+
+/* Reduce spacing on mobile */
+.spacing-responsive {
+  padding: var(--spacing-8) 0;
+}
+
+@media (max-width: 767px) {
+  .spacing-responsive {
+    padding: var(--spacing-6) 0;
+  }
+}
+
+/* ============================================
+   RESPONSIVE VISIBILITY UTILITIES
+   ============================================ */
+
+/* Hide on mobile */
+.hide-mobile {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+/* Hide on tablet and below */
+.hide-tablet {
+  display: block;
+}
+
+@media (max-width: 1023px) {
+  .hide-tablet {
+    display: none !important;
+  }
+}
+
+/* Show only on mobile */
+.show-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .show-mobile {
+    display: block !important;
+  }
+}
+
+/* Show only on tablet and below */
+.show-tablet {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .show-tablet {
+    display: block !important;
+  }
+}
+
+/* ============================================
+   RESPONSIVE TEXT UTILITIES
+   ============================================ */
+
+/* Text alignment responsive */
+.text-center-mobile {
+  text-align: left;
+}
+
+@media (max-width: 767px) {
+  .text-center-mobile {
+    text-align: center;
+  }
+}
+
+/* Max width for readability (75 characters) */
+.text-readable {
+  max-width: 75ch;
+}
+
+/* ============================================
+   RESPONSIVE TOUCH TARGET UTILITIES
+   ============================================ */
+
+/* Ensure minimum 44x44px touch targets on mobile */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   MEDIA QUERY PATTERNS (Documentation)
+   ============================================ */
+
+/*
+  Usage Examples:
+  
+  1. Mobile-first approach (recommended):
+  
+  .element {
+    // Mobile styles (default)
+    font-size: 14px;
+  }
+  
+  @media (min-width: 768px) {
+    .element {
+      // Tablet and up
+      font-size: 16px;
+    }
+  }
+  
+  @media (min-width: 1024px) {
+    .element {
+      // Desktop and up
+      font-size: 18px;
+    }
+  }
+  
+  2. Desktop-first approach:
+  
+  .element {
+    // Desktop styles (default)
+    font-size: 18px;
+  }
+  
+  @media (max-width: 1023px) {
+    .element {
+      // Tablet and below
+      font-size: 16px;
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .element {
+      // Mobile
+      font-size: 14px;
+    }
+  }
+  
+  3. Range-specific styles:
+  
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .element {
+      // Tablet only
+      font-size: 16px;
+    }
+  }
+  
+  4. Responsive grid columns:
+  
+  .grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(4, 1fr); // Desktop
+  }
+  
+  @media (max-width: 1199px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr); // Tablet
+    }
+  }
+  
+  @media (max-width: 767px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr); // Mobile
+    }
+  }
+  
+  @media (max-width: 479px) {
+    .grid {
+      grid-template-columns: 1fr; // Small mobile
+    }
+  }
+  
+  5. Responsive stacking:
+  
+  .two-column {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+  }
+  
+  @media (max-width: 767px) {
+    .two-column {
+      grid-template-columns: 1fr; // Stack on mobile
+    }
+  }
+*/
+
+/* ============================================
+   RESPONSIVE IMAGE UTILITIES
+   ============================================ */
+
+/* Responsive images */
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Lazy loading images */
+.img-lazy {
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--timing-ease);
+}
+
+.img-lazy.loaded {
+  opacity: 1;
+}
+
+/* Image aspect ratios */
+.img-16-9 {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.img-4-3 {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.img-1-1 {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* Responsive image sizes */
+@media (max-width: 767px) {
+  .img-responsive {
+    width: 100%;
+  }
+}
+
+/* Image optimization hints */
+img {
+  /* Prevent layout shift */
+  max-width: 100%;
+  height: auto;
+}
+
+/* Loading placeholder for images */
+.img-loading {
+  background: linear-gradient(
+    90deg,
+    var(--color-gray-200) 0%,
+    var(--color-gray-100) 50%,
+    var(--color-gray-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ============================================
+   RESPONSIVE NAVIGATION PATTERNS
+   ============================================ */
+
+/* Hamburger menu (mobile only) */
+.hamburger-menu {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .hamburger-menu {
+    display: flex;
+  }
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-gray-700);
+  transition: all var(--duration-normal) var(--timing-ease);
+}
+
+/* ============================================
+   RESPONSIVE LAYOUT PATTERNS
+   ============================================ */
+
+/* Sidebar layout that stacks on mobile */
+.layout-sidebar {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--spacing-6);
+}
+
+@media (max-width: 1023px) {
+  .layout-sidebar {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hero layout that stacks on mobile */
+.layout-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-8);
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  .layout-hero {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-6);
+  }
+}
+
+/* ============================================
+   RESPONSIVE CARD PATTERNS
+   ============================================ */
+
+/* Card padding responsive */
+.card-responsive {
+  padding: var(--spacing-5);
+}
+
+@media (max-width: 767px) {
+  .card-responsive {
+    padding: var(--spacing-4);
+  }
+}
+
+/* ============================================
+   BEST PRACTICES
+   ============================================ */
+
+/*
+  1. Mobile-First Approach:
+     - Start with mobile styles as the base
+     - Use min-width media queries to add complexity for larger screens
+     - This ensures better performance on mobile devices
+  
+  2. Touch Targets:
+     - Ensure all interactive elements are at least 44x44px on mobile
+     - Add adequate spacing between touch targets (minimum 8px)
+  
+  3. Typography:
+     - Use fluid typography with clamp() for smooth scaling
+     - Reduce heading sizes by 25% on mobile
+     - Maintain readable line lengths (max 75 characters)
+  
+  4. Images:
+     - Use responsive images with srcset and sizes attributes
+     - Implement lazy loading for below-the-fold images
+     - Optimize image sizes for different screen resolutions
+  
+  5. Layout:
+     - Stack multi-column layouts vertically on mobile
+     - Use flexible grids that adapt to screen size
+     - Avoid horizontal scrolling at all breakpoints
+  
+  6. Navigation:
+     - Use hamburger menu for mobile navigation
+     - Ensure navigation is accessible via keyboard
+     - Provide clear visual feedback for active states
+  
+  7. Performance:
+     - Minimize CSS file size
+     - Use CSS containment for independent components
+     - Avoid layout-triggering animations on mobile
+  
+  8. Testing:
+     - Test on real devices, not just browser DevTools
+     - Test at various zoom levels (up to 200%)
+     - Test with different orientations (portrait/landscape)
+*/

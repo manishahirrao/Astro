@@ -1,0 +1,110 @@
+/* FAQ Section */
+.faqSection {
+  margin-top: var(--spacing-8);
+}
+
+.faqTitle {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  margin-bottom: var(--spacing-2);
+  text-align: center;
+}
+
+.faqDescription {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-600);
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+  line-height: var(--line-height-relaxed);
+}
+
+/* FAQ List */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+/* FAQ Card */
+.faqCard {
+  min-height: auto;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* FAQ Button */
+.faqButton {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-5);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--duration-normal) var(--timing-ease);
+}
+
+.faqButton:hover {
+  background-color: var(--color-gray-50);
+}
+
+.faqQuestion {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  line-height: var(--line-height-normal);
+}
+
+/* FAQ Icon */
+.faqIcon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+  transition: transform var(--duration-normal) var(--timing-ease);
+}
+
+.faqIconOpen {
+  transform: rotate(180deg);
+}
+
+/* FAQ Answer */
+.faqAnswer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--duration-slower) var(--timing-ease);
+}
+
+.faqAnswerOpen {
+  max-height: 500px;
+}
+
+.faqAnswer p {
+  padding: 0 var(--spacing-5) var(--spacing-5);
+  font-size: var(--font-size-base);
+  color: var(--color-gray-700);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .faqTitle {
+    font-size: var(--font-size-xl);
+  }
+  
+  .faqQuestion {
+    font-size: var(--font-size-base);
+  }
+  
+  .faqButton {
+    padding: var(--spacing-4);
+  }
+  
+  .faqAnswer p {
+    padding: 0 var(--spacing-4) var(--spacing-4);
+  }
+}

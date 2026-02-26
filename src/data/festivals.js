@@ -1,0 +1,33 @@
+export const festivals = [
+    { name: 'Maha Shivaratri', date: 'February 17, 2026', month: 'February', type: 'Religious' },
+    { name: 'Holi', date: 'March 4, 2026', month: 'March', type: 'Religious' },
+    { name: 'Holika Dahan', date: 'March 3, 2026', month: 'March', type: 'Religious' },
+    { name: 'Ugadi / Gudi Padwa', date: 'March 19, 2026', month: 'March', type: 'Religious' },
+    { name: 'Ram Navami', date: 'March 28, 2026', month: 'March', type: 'Religious' },
+    { name: 'Baisakhi', date: 'April 13, 2026', month: 'April', type: 'Religious' },
+    { name: 'Hanuman Jayanti', date: 'April 6, 2026', month: 'April', type: 'Religious' },
+    { name: 'Raksha Bandhan', date: 'August 12, 2026', month: 'August', type: 'Religious' },
+    { name: 'Janmashtami', date: 'August 22, 2026', month: 'August', type: 'Religious' },
+    { name: 'Ganesh Chaturthi', date: 'September 7, 2026', month: 'September', type: 'Religious' },
+    { name: 'Navratri', date: 'October 11, 2026', month: 'October', type: 'Religious' },
+    { name: 'Dussehra', date: 'October 20, 2026', month: 'October', type: 'Religious' },
+    { name: 'Diwali', date: 'November 8, 2026', month: 'November', type: 'Religious' },
+    { name: 'Govardhan Puja', date: 'November 9, 2026', month: 'November', type: 'Religious' },
+    { name: 'Bhai Dooj', date: 'November 10, 2026', month: 'November', type: 'Religious' },
+    { name: 'Chhath Puja', date: 'November 12, 2026', month: 'November', type: 'Religious' },
+    { name: 'Guru Nanak Jayanti', date: 'November 15, 2026', month: 'November', type: 'Religious' },
+    { name: 'Christmas', date: 'December 25, 2026', month: 'December', type: 'Public Holiday' },
+];
+
+export const holidays = [
+    { name: 'Republic Day', date: 'January 26, 2026', type: 'National' },
+    { name: 'Independence Day', date: 'August 15, 2026', type: 'National' },
+    { name: 'Gandhi Jayanti', date: 'October 2, 2026', type: 'National' },
+    { name: 'Holi', date: 'March 4, 2026', type: 'Gazetted' },
+    { name: 'Good Friday', date: 'April 3, 2026', type: 'Gazetted' },
+    { name: 'Eid-ul-Fitr', date: 'March 21, 2026', type: 'Gazetted' },
+    { name: 'Eid-ul-Adha', date: 'May 28, 2026', type: 'Gazetted' },
+    { name: 'Dussehra', date: 'October 20, 2026', type: 'Gazetted' },
+    { name: 'Diwali', date: 'November 8, 2026', type: 'Gazetted' },
+    { name: 'Christmas', date: 'December 25, 2026', type: 'Gazetted' },
+];

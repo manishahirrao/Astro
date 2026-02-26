@@ -1,0 +1,199 @@
+.kundliForm {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-medium);
+}
+
+.formHeader {
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.formHeader h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-900);
+  margin-bottom: var(--spacing-2);
+}
+
+.formHeader p {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-600);
+}
+
+/* Step Indicator */
+.stepIndicator {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-5);
+  position: relative;
+}
+
+.stepIndicator::before {
+  content: '';
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background-color: var(--color-gray-200);
+  z-index: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.stepNumber {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  transition: all var(--duration-normal) var(--timing-ease);
+}
+
+.step.active .stepNumber {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
+}
+
+.step.completed .stepNumber {
+  background-color: var(--color-success);
+  color: var(--color-white);
+}
+
+.stepLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-600);
+  font-weight: var(--font-weight-medium);
+}
+
+.step.active .stepLabel {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.step.completed .stepLabel {
+  color: var(--color-success);
+}
+
+/* Progress Bar */
+.progressBar {
+  height: 6px;
+  background-color: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-6);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width var(--duration-slow) var(--timing-ease);
+  border-radius: var(--radius-full);
+}
+
+/* Form Section */
+.formSection {
+  margin-bottom: var(--spacing-6);
+  animation: fadeIn var(--duration-slower) var(--timing-ease);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sectionTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  margin-bottom: var(--spacing-5);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 2px solid var(--color-gray-100);
+}
+
+/* Form Actions */
+.formActions {
+  display: flex;
+  gap: var(--spacing-3);
+  justify-content: flex-end;
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-5);
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.formActions button {
+  min-width: 120px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .kundliForm {
+    padding: var(--spacing-5);
+  }
+
+  .formHeader h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .stepLabel {
+    display: none;
+  }
+
+  .formActions {
+    flex-direction: column-reverse;
+  }
+
+  .formActions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .kundliForm {
+    padding: var(--spacing-4);
+    border-radius: var(--radius-md);
+  }
+
+  .formHeader h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .stepIndicator {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .stepNumber {
+    width: 28px;
+    height: 28px;
+    font-size: var(--font-size-xs);
+  }
+
+  .progressBar {
+    margin-bottom: var(--spacing-5);
+  }
+}

@@ -1,0 +1,120 @@
+.horoscopeSection {
+    background: linear-gradient(180deg, var(--color-secondary-light) 0%, var(--color-white) 100%);
+    padding: var(--spacing-8) 0;
+}
+
+.horoscopeTabs {
+  display: flex;
+  gap: var(--spacing-6);
+  justify-content: center;
+  margin-bottom: var(--spacing-6);
+  border-bottom: 2px solid var(--color-gray-200);
+}
+
+.tab {
+  padding: var(--spacing-3) var(--spacing-4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-600);
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--timing-ease);
+  position: relative;
+  border: none;
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  font-size: var(--font-size-base);
+}
+
+.tab:hover {
+  color: var(--color-primary);
+}
+
+.tab.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-5);
+    animation: fadeIn var(--duration-slower) var(--timing-ease);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.horoscopeCard {
+  background-color: var(--color-white);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+  box-shadow: var(--shadow-medium);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all var(--duration-slow) var(--timing-ease);
+}
+
+.horoscopeCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-high);
+}
+
+.zodiacSymbol {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-4);
+}
+
+.zodiacName {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-900);
+  margin-bottom: var(--spacing-2);
+}
+
+.dateRange {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-500);
+  margin-bottom: var(--spacing-4);
+}
+
+.horoscopeContent {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-loose);
+  color: var(--color-gray-700);
+  margin-bottom: var(--spacing-5);
+  flex-grow: 1;
+  text-align: left;
+}
+
+.cardFooter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  align-items: center;
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--color-gray-200);
+}
+
+.readingTime {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-500);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
