@@ -22,7 +22,13 @@ export default function CompatibilityResult({ score, breakdown, onSave, onShare 
             
             {/* Circular Progress Indicator */}
             <div className={styles.scoreCircle}>
-                <svg width="150" height="150" viewBox="0 0 150 150">
+                <svg 
+                    width="150" 
+                    height="150" 
+                    viewBox="0 0 150 150"
+                    role="img"
+                    aria-label={`Compatibility score: ${score} out of 36 points`}
+                >
                     {/* Background circle */}
                     <circle
                         cx="75"
@@ -47,7 +53,7 @@ export default function CompatibilityResult({ score, breakdown, onSave, onShare 
                         style={{ transition: 'stroke-dashoffset 1s ease-in-out' }}
                     />
                 </svg>
-                <div className={styles.scoreText}>
+                <div className={styles.scoreText} aria-hidden="true">
                     <span className={styles.scoreValue}>{score}</span>
                     <span className={styles.scoreMax}>/36</span>
                 </div>

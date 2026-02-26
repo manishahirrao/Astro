@@ -13,15 +13,15 @@ export default function FestivalCard({ festival }) {
         {image ? (
           <img 
             src={image} 
-            alt={name}
+            alt={`${name} festival celebration`}
             className={styles.festivalImage}
           />
         ) : (
-          <div className={styles.imagePlaceholder}>
-            <Calendar size={48} />
+          <div className={styles.imagePlaceholder} role="img" aria-label={`${name} festival placeholder`}>
+            <Calendar size={48} aria-hidden="true" />
           </div>
         )}
-        <div className={styles.gradientOverlay}></div>
+        <div className={styles.gradientOverlay} aria-hidden="true"></div>
       </div>
 
       {/* Festival Content */}

@@ -23,11 +23,15 @@ export default function AstrologerCard({
         {image ? (
           <img 
             src={image} 
-            alt={`${name}'s profile`} 
+            alt={`${name}, professional astrologer`} 
             className={styles.profileImage}
           />
         ) : (
-          <div className={styles.profileImagePlaceholder}>
+          <div 
+            className={styles.profileImagePlaceholder}
+            role="img"
+            aria-label={`${name}'s profile initials`}
+          >
             {name.split(' ').map(n => n[0]).join('')}
           </div>
         )}

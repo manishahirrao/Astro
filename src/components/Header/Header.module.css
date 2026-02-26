@@ -82,20 +82,33 @@
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+}
+
+.logoImage {
+    border-radius: var(--radius-md);
+    object-fit: cover;
+}
+
+.logoText {
     font-family: var(--font-heading);
-    font-size: var(--font-size-3xl);
     font-weight: var(--font-weight-extrabold);
     letter-spacing: -0.5px;
     display: flex;
-    align-items: center;
+    align-items: baseline;
 }
 
 .logoAstro {
     color: var(--color-secondary);
+    font-size: var(--font-size-3xl);
 }
 
 .logoVerse {
     color: var(--color-primary);
+    font-size: var(--font-size-xl);
+    margin-left: 2px;
 }
 
 .navLinks {
@@ -337,8 +350,17 @@
         min-height: 64px;
     }
     
-    .logo {
+    .logoImage {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .logoAstro {
         font-size: var(--font-size-2xl);
+    }
+    
+    .logoVerse {
+        font-size: var(--font-size-lg);
     }
     
     .topBar {
