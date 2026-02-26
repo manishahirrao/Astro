@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Phone, Mail, Globe, Search, Menu, X } from 'lucide-react';
 import { navigation } from '@/data/navigation';
 import Button from '@/components/ui/Button';
@@ -47,8 +48,17 @@ export default function Header() {
                 <div className="container">
                     <div className={styles.mainNavContent}>
                         <Link href="/" className={styles.logo}>
-                            <span className={styles.logoAstro}>Astro</span>
-                            <span className={styles.logoVerse}>Verse</span>
+                            <Image 
+                                src="/logo.jpg" 
+                                alt="AstroVerse Logo" 
+                                width={48} 
+                                height={48}
+                                className={styles.logoImage}
+                            />
+                            <div className={styles.logoText}>
+                                <span className={styles.logoAstro}>Astro</span>
+                                <span className={styles.logoVerse}>Verse</span>
+                            </div>
                         </Link>
 
                         <div className={`${styles.navLinks} desktop-only`}>
@@ -85,9 +95,11 @@ export default function Header() {
                             <button className={styles.searchBtn} aria-label="Search">
                                 <Search size={20} />
                             </button>
-                            <Button variant="primary" size="md" className="desktop-only">
-                                Talk to Astrologer
-                            </Button>
+                            <Link href="/consultation" className="desktop-only">
+                                <Button variant="primary" size="md">
+                                    Talk to Astrologer
+                                </Button>
+                            </Link>
                             <button
                                 className={`${styles.hamburger} mobile-only`}
                                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -117,9 +129,11 @@ export default function Header() {
                         </div>
                     ))}
                     <div className={styles.mobileCTA}>
-                        <Button variant="primary" size="md" fullWidth>
-                            Talk to Astrologer
-                        </Button>
+                        <Link href="/consultation" onClick={() => setMobileMenuOpen(false)}>
+                            <Button variant="primary" size="md" fullWidth>
+                                Talk to Astrologer
+                            </Button>
+                        </Link>
                     </div>
                 </div>
             </div>

@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Facebook, Twitter, Youtube, Instagram, Mail, Phone, MapPin } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import styles from './Footer.module.css';
@@ -13,9 +14,18 @@ export default function Footer() {
                 <div className={styles.grid}>
                     {/* Brand Column */}
                     <div className={styles.col}>
-                        <div className={styles.brand}>
-                            <span className={styles.logoAstro}>Astro</span>
-                            <span className={styles.logoVerse}>Verse</span>
+                        <div className={styles.brandWrapper}>
+                            <Image 
+                                src="/logo.jpg" 
+                                alt="AstroVerse Logo" 
+                                width={56} 
+                                height={56}
+                                className={styles.logoImage}
+                            />
+                            <div className={styles.brand}>
+                                <span className={styles.logoAstro}>Astro</span>
+                                <span className={styles.logoVerse}>Verse</span>
+                            </div>
                         </div>
                         <p className={styles.tagline}>
                             Your trusted guide to Vedic wisdom
